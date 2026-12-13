@@ -255,7 +255,8 @@ body[data-modo="emp"] .trab figure:nth-child(even){order:1}
 
 /* contacto final */
 .fin{background:var(--card);border-top:1px solid var(--line)}
-.canales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.canales{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.canales{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.canales{grid-template-columns:1fr}}
 .cn{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .cn span{font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -330,9 +331,14 @@ body[data-modo="hog"] #exigir{order:6}
 .rv:not(.vis){opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.vis{opacity:1;transform:none}
 .barra-cel{display:none}
+.wsp-flot{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;align-items:center;gap:8px;background:#1f8f4e;color:#fff;font:600 15px var(--f-body);text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.45)}
+.wsp-flot svg{width:22px;height:22px}
+.wsp-flot:hover{background:#18733f}
+.btn-wsp{background:#1f8f4e;color:#fff;border-color:#1f8f4e}
 body[data-modo] .solo-todo,body:not([data-modo]) #simple p[data-para]{display:none}
 @media (max-width:700px){
-  .barra-cel{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:9px max(12px,env(safe-area-inset-left,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));box-shadow:0 -8px 20px -14px rgba(15,52,66,.5)}
+  .wsp-flot{display:none}
+  .barra-cel{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);padding:9px max(12px,env(safe-area-inset-left,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));box-shadow:0 -8px 20px -14px rgba(15,52,66,.5)}
   .barra-cel .btn{padding:13px 10px}
   footer .in{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
@@ -681,8 +687,9 @@ form.cot label.chk input{width:16px;height:16px;flex:0 0 16px;padding:0;margin:0
 
   <section class="s fin" id="contacto">
     <div class="in">
-      <div class="sh"><span class="k">Contacto</span><h2>Contáctenos</h2><p>Escríbanos mediante el formulario, llámenos o pague y agende en línea el Diagnóstico Express. Horario de atención: lunes a viernes, de 9:00 a 18:00.</p></div>
+      <div class="sh"><span class="k">Contacto</span><h2>Contáctenos</h2><p>Escríbanos por WhatsApp o mediante el formulario, llámenos o pague y agende en línea el Diagnóstico Express. Horario de atención: lunes a viernes, de 9:00 a 18:00.</p></div>
       <div class="canales">
+        <div class="cn"><span>WhatsApp</span><b>+56 9 4153 1025</b><a href="https://wa.me/56941531025?text=Hola%20Servicios%20MR%2C%20quiero%20cotizar%20" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
         <div class="cn"><span>Teléfono</span><b>+56 9 4153 1025</b><a href="tel:+56941531025">Llamar</a></div>
         <div class="cn"><span>Correo</span><b>ivan.m@serviciosmr.cl</b><small>Respondemos dentro del día hábil.</small></div>
         <div class="cn"><span>Agenda</span><b>Diagnóstico Express</b><a href="#diagnostico">Pagar y agendar</a></div>
@@ -692,7 +699,8 @@ form.cot label.chk input{width:16px;height:16px;flex:0 0 16px;padding:0;margin:0
   </section>
 </main>
 
-<div class="barra-cel"><a class="btn btn-s" href="tel:+56941531025">Llamar</a><a class="btn btn-p" id="barraCta" href="#cotizar">Cotizar</a></div>
+<a class="wsp-flot" href="https://wa.me/56941531025?text=Hola%20Servicios%20MR%2C%20quiero%20cotizar%20" target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/></svg><span>WhatsApp</span></a>
+<div class="barra-cel"><a class="btn btn-s" href="tel:+56941531025">Llamar</a><a class="btn btn-wsp" href="https://wa.me/56941531025?text=Hola%20Servicios%20MR%2C%20quiero%20cotizar%20" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-p" id="barraCta" href="#cotizar">Cotizar</a></div>
 <footer><div class="in"><span>Servicios MR · Electricidad Industrial · Razón social: Servicios MR Iván Patricio Morales Roldan E.I.R.L. · RUT 77.678.795-7 · Pudahuel, Santiago</span><span>Mantención eléctrica industrial y climatización · <a href="privacidad.html">Aviso de privacidad</a> · <a href="https://www.linkedin.com/company/serviciosmr-cl" target="_blank" rel="noopener me">LinkedIn</a></span></div></footer>
 
 <script>
