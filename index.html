@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/VEND0HhaVrE6LM+k+7C7PjLSVn7BlLkgPwp94U3Jdc=' 'sha256-C5nh6H99Gjg4Doxgl3lv2aBUO7a0s66ClFS8+UYGkjw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/VEND0HhaVrE6LM+k+7C7PjLSVn7BlLkgPwp94U3Jdc=' 'sha256-C5nh6H99Gjg4Doxgl3lv2aBUO7a0s66ClFS8+UYGkjw=' 'sha256-ybOrdbvuGVBWMZo1e8LnQwcdmzbujp9qzo2NIIA5WNM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
@@ -502,6 +502,48 @@ form.cot label.chk input{width:16px;height:16px;flex:0 0 16px;padding:0;margin:0
 .faqv p{margin:8px 0 0;color:var(--muted)}
 .barra-ver{display:none}
 @media (max-width:700px){.barra-ver{display:flex;position:fixed;left:0;right:0;bottom:64px;z-index:9;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:9px 14px;font-size:14px}.barra-ver a{color:#FFD166;font-weight:700;text-decoration:none}}
+/* asistente: preguntas con botones; la solicitud usa el mismo formulario de cotización */
+.asis-btn{position:fixed;right:18px;bottom:84px;z-index:9;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font:600 15px var(--f-body);border:0;cursor:pointer;padding:12px 18px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.45)}
+.asis-btn svg{width:22px;height:22px}
+.asis-btn:hover{background:#0a2731}
+.asis{position:fixed;right:18px;bottom:18px;z-index:11;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -18px rgba(15,52,66,.55);overflow:hidden}
+.asis[hidden]{display:none}
+.asis-cab{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:13px 14px 13px 16px}
+.asis-cab img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+.asis-cab b{display:block;font:600 16px/1.2 var(--f-disp);letter-spacing:.01em}
+.asis-cab small{display:block;color:var(--on-ink-mut);font-size:12.5px}
+.asis-cab button{margin-left:auto;background:transparent;border:0;color:#fff;cursor:pointer;padding:8px;border-radius:8px;line-height:0}
+.asis-cab button:hover{background:rgba(255,255,255,.12)}
+.asis-cab button svg{width:20px;height:20px}
+.asis-log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;background:var(--paper);overscroll-behavior:contain}
+.asis-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45;white-space:pre-line}
+.asis-m.mr{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--text)}
+.asis-m.cl{align-self:flex-end;background:var(--turq);color:#fff;border-bottom-right-radius:4px}
+.asis-m.mr b{color:var(--ink)}
+.asis-m .pr{display:block;font:700 20px/1.2 var(--f-disp);color:var(--mag);margin:4px 0 2px}
+.asis-op{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+.asis-op button,.asis-op a{font:600 14px/1.2 var(--f-body);padding:10px 13px;border-radius:999px;border:1.5px solid var(--turq);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;text-align:left}
+.asis-op button:hover,.asis-op a:hover{background:var(--turq-soft)}
+.asis-op .pri{background:var(--mag);border-color:var(--mag);color:#fff}
+.asis-op .pri:hover{background:#a82347}
+.asis-op .wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.asis-f{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;align-self:stretch}
+.asis-f label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}
+.asis-f input{font:16px var(--f-body);padding:10px 11px;border:1.5px solid var(--line);border-radius:9px;color:var(--text);background:#fff;width:100%}
+.asis-f input:focus{border-color:var(--turq);outline:0}
+.asis-f .acep{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--text)}
+.asis-f .acep input{width:18px;height:18px;margin-top:2px;flex:none}
+.asis-f .err{color:var(--mag);font-size:13.5px;min-height:1em;margin:0}
+.asis-f button{font:600 15px var(--f-body);padding:12px;border-radius:9px;border:0;background:var(--mag);color:#fff;cursor:pointer}
+.asis-f button:disabled{opacity:.6;cursor:wait}
+.asis-pie{padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:var(--card)}
+.asis-pie button{background:none;border:0;color:var(--turq);font:600 12px var(--f-body);cursor:pointer;padding:0;text-decoration:underline}
+@media (max-width:700px){
+  .asis-btn{bottom:calc(122px + env(safe-area-inset-bottom,0px));right:12px;padding:11px 15px;font-size:14px}
+  body[data-modo="emp"] .asis-btn{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .asis{right:0;left:0;bottom:0;width:100%;height:100%;max-height:none;border-radius:0;border:0}
+}
+@media (prefers-reduced-motion:no-preference){.asis-m{animation:asisIn .25s ease both}@keyframes asisIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -1045,6 +1087,178 @@ if(!e){r.innerHTML='<b>'+btu.toLocaleString('es-CL')+' BTU</b><span>Para ese rec
 r.innerHTML='<b>'+e[1]+' · '+e[2]+'</b><span>Referencia para unos '+btu.toLocaleString('es-CL')+' BTU. Instalado, IVA incluido.</span>';
 var c=document.querySelector('.vc article[data-btu="'+e[0]+'"]');if(c)c.classList.add('sel')}
 m.addEventListener('input',f);u.addEventListener('change',f)})();</script>
+
+<button class="asis-btn" id="asisBtn" type="button" aria-haspopup="dialog" aria-controls="asis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>¿Le ayudo a elegir?</span></button>
+<div class="asis" id="asis" role="dialog" aria-labelledby="asisT" hidden>
+  <div class="asis-cab"><img src="logo_mr.png" alt=""><div><b id="asisT">Asistente Servicios MR</b><small>Precio al instante o cotización en el día hábil</small></div><button type="button" id="asisX" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="asis-log" id="asisLog" aria-live="polite"></div>
+  <div class="asis-pie">Preguntas automáticas: sus datos solo se envían si usted toca «Enviar». <button type="button" id="asisR">Empezar de nuevo</button></div>
+</div>
+<script>
+(() => {
+  // asistente: usa los precios que ya muestra la página y envía por el mismo formulario de cotización
+  const FORMA = 'https://script.google.com/macros/s/AKfycbxyyqgsIaAi4kOp1kje4KWQQb4IX4suFT_5td-b93nScNfaQxdR0Y9JPN6tyleoKQtT/exec', TEL = '+56941531025', WA = 'https://wa.me/56941531025?text=';
+  const $ = id => document.getElementById(id);
+  const caja = $('asis'), log = $('asisLog'), lanzar = $('asisBtn');
+  if (!caja || !log || !lanzar) return;
+  const sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let R = {};
+  const bajar = () => { log.scrollTop = log.scrollHeight; };
+  function msg(quien, partes) {
+    const d = document.createElement('div'); d.className = 'asis-m ' + quien;
+    (Array.isArray(partes) ? partes : [partes]).forEach(p => {
+      if (typeof p === 'string') d.appendChild(document.createTextNode(p));
+      else { const e = document.createElement(p.t); e.textContent = p.x; if (p.c) e.className = p.c; d.appendChild(e); }
+    });
+    log.appendChild(d); bajar(); return d;
+  }
+  const limpiar = () => log.querySelectorAll('.asis-op,.asis-f').forEach(e => e.remove());
+  function ops(lista) {
+    limpiar();
+    const w = document.createElement('div'); w.className = 'asis-op';
+    lista.forEach(o => {
+      let e;
+      if (o.href) { e = document.createElement('a'); e.href = o.href; if (o.href.indexOf('https:') === 0) { e.target = '_blank'; e.rel = 'noopener'; } }
+      else { e = document.createElement('button'); e.type = 'button'; }
+      e.textContent = o.x; if (o.c) e.className = o.c;
+      e.addEventListener('click', () => { if (o.href) return; limpiar(); msg('cl', o.x); if (o.f) o.f(); });
+      w.appendChild(e);
+    });
+    log.appendChild(w); bajar();
+    const f = w.querySelector('button,a'); if (f) f.focus({ preventScroll: true });
+  }
+  const resumen = () => [R.tipo, R.serv, R.det, R.tab ? 'tableros: ' + R.tab : '', R.urg].filter(Boolean).join(', ');
+  const wa = (x) => ({ x: x || 'Escribir por WhatsApp', c: 'wa', href: WA + encodeURIComponent('Hola Servicios MR, ' + (resumen() ? 'necesito: ' + resumen() + '. ' : 'quiero cotizar. ')) });
+  function cerrar() { caja.hidden = true; lanzar.hidden = false; lanzar.focus({ preventScroll: true }); }
+  function abrir() { caja.hidden = false; lanzar.hidden = true; if (!log.children.length) inicio(); else { const f = log.querySelector('.asis-op button,.asis-op a,.asis-f input'); if (f) f.focus({ preventScroll: true }); } }
+
+  function inicio() {
+    R = {}; log.textContent = '';
+    msg('mr', '¡Hola! Soy el asistente de Servicios MR. Con 3 o 4 preguntas le doy el precio o le dejo lista su solicitud de cotización.');
+    msg('mr', '¿Dónde es el trabajo?');
+    ops([{ x: 'Empresa o industria', f: () => { R.tipo = 'Empresa o industria'; empresa(); } },
+         { x: 'Local comercial u oficina', f: () => { R.tipo = 'Local comercial'; hogar(); } },
+         { x: 'Casa o departamento', f: () => { R.tipo = 'Vivienda'; hogar(); } }]);
+  }
+  function hogar() {
+    msg('mr', '¿Qué necesita?');
+    ops([{ x: 'Aire acondicionado', f: aire },
+         { x: 'Revisar mi tablero (se corta la luz, calienta o huele a quemado)', f: diag },
+         { x: 'Otro trabajo eléctrico', f: () => { R.serv = 'Otro'; datos('Cuénteme en una línea qué necesita y lo contactamos.', true); } }]);
+  }
+  function aire() {
+    R.serv = 'Instalación de aire acondicionado';
+    msg('mr', '¿Cuántos metros cuadrados tiene el recinto, más o menos?');
+    ops([{ x: 'Hasta 16 m²', f: () => reco('9000', 'Recinto de hasta 16 m²') },
+         { x: 'De 16 a 20 m²', f: () => reco('12000', 'Recinto de 16 a 20 m²') },
+         { x: 'De 20 a 30 m²', f: () => reco('18000', 'Recinto de 20 a 30 m²') },
+         { x: 'Más de 30 m² o varios equipos', f: () => { R.det = 'Más de 30 m² o varios equipos'; msg('mr', 'Para eso hacemos una cotización con visita técnica: así definimos bien la capacidad y la instalación.'); datos(); } }]);
+  }
+  function reco(btu, det) {
+    R.det = det;
+    const art = document.querySelector('.vc article[data-btu="' + btu + '"]'), pr = art && art.querySelector('.pr');
+    const precio = pr && pr.firstChild ? pr.firstChild.textContent.trim() : '';
+    const pagar = art && art.querySelector('[data-eq-ins]');
+    if (!precio || !pagar) { msg('mr', 'Le preparamos una cotización con el equipo adecuado.'); datos(); return; }
+    const nom = 'Clark ' + Number(btu).toLocaleString('es-CL') + ' BTU';
+    R.det += ' · referencia ' + nom;
+    msg('mr', ['Como referencia le sirve el ', { t: 'b', x: nom }, ' instalado:', { t: 'span', c: 'pr', x: precio },
+      'IVA incluido. Incluye el equipo, hasta 3 m de cañería, la instalación y la puesta en marcha. La capacidad la elige usted al comprar. Si hace falta un circuito nuevo o espacio en el tablero, se lo informamos y cotizamos aparte antes de hacerlo.']);
+    ops([{ x: 'Pagar y elegir día', c: 'pri', f: () => { cerrar(); pagar.click(); } },
+         { x: 'Prefiero que me llamen', f: () => datos() }, wa()]);
+  }
+  function diag() {
+    R.serv = 'Diagnóstico Express';
+    msg('mr', 'Para eso está el Diagnóstico Express: inspección visual, termografía del tablero, prueba del protector diferencial e informe con semáforo. ¿Cuántos tableros hay que revisar?');
+    ops([1, 2, 3].map(n => ({ x: n === 1 ? '1 tablero' : n + ' tableros', f: () => diagN(n) }))
+      .concat([{ x: '4 o más', f: () => { R.det = '4 o más tableros'; msg('mr', 'Con 4 o más tableros le hacemos una cotización.'); datos(); } }]));
+  }
+  function diagN(n) {
+    R.det = n + (n === 1 ? ' tablero' : ' tableros');
+    const sel = $('dxN'), tot = $('dxTotal'), btnP = $('btnPago');
+    if (!sel || !tot || !btnP) { datos(); return; }
+    sel.value = String(n); sel.dispatchEvent(new Event('change'));
+    const total = tot.textContent.replace(/^Total:\s*/, '').trim();
+    msg('mr', ['Diagnóstico Express, ' + R.det + ':', { t: 'span', c: 'pr', x: total.replace(/\s*IVA incluido.*$/, '') },
+      'IVA incluido. Se paga en línea y, con el pago aprobado, usted elige día y hora. No incluye reparaciones ni materiales, que se cotizan aparte.']);
+    ops([{ x: 'Pagar y elegir día', c: 'pri', f: () => { cerrar(); btnP.click(); const s = $('diagnostico'); if (s && btnP.getAttribute('href') === '#diagnostico') s.scrollIntoView({ behavior: sinMov ? 'auto' : 'smooth' }); } },
+         { x: 'Prefiero que me llamen', f: () => datos() }, wa()]);
+  }
+  function empresa() {
+    msg('mr', '¿Qué servicio necesita?');
+    ops(['Mantención de tableros', 'Plan de mantención para empresas', 'Termografía', 'Reposición o normalización de tablero', 'Regularización y declaración TE1', 'Otro']
+      .map(s => ({ x: s, f: () => { R.serv = s; tableros(); } })));
+  }
+  function tableros() {
+    msg('mr', '¿Cuántos tableros son, aproximadamente?');
+    ops(['1 a 3', '4 a 10', '11 a 30', 'Más de 30', 'No lo sé'].map(t => ({ x: t, f: () => { R.tab = t; urgencia(); } })));
+  }
+  function urgencia() {
+    msg('mr', '¿Para cuándo lo necesita?');
+    ops([{ x: 'Urgente: hay una falla o un corte', f: () => { R.urg = 'Urgente'; msg('mr', 'Si es una emergencia, lo más rápido es llamarnos o escribirnos por WhatsApp. También puede dejar sus datos y lo llamamos.');
+             ops([{ x: 'Llamar ahora', c: 'pri', href: 'tel:' + TEL }, wa(), { x: 'Dejar mis datos', f: () => datos() }]); } },
+         { x: 'Este mes', f: () => { R.urg = 'Este mes'; datos(); } },
+         { x: 'Próximos meses o presupuesto anual', f: () => { R.urg = 'Próximos meses'; datos(); } }]);
+  }
+  function prioridad() {
+    if (R.urg === 'Urgente') return 'Alta (urgente)';
+    if (R.tipo === 'Empresa o industria') return (R.serv === 'Plan de mantención para empresas' || R.tab === '11 a 30' || R.tab === 'Más de 30') ? 'Alta' : 'Media';
+    if (R.serv === 'Otro') return 'Media';
+    return 'Media (ya vio el precio)';
+  }
+  function campo(f, id, txt, attrs) {
+    const l = document.createElement('label'); l.htmlFor = id; l.textContent = txt;
+    const i = document.createElement('input'); i.id = id; Object.keys(attrs || {}).forEach(k => i.setAttribute(k, attrs[k]));
+    l.appendChild(i); f.appendChild(l); return i;
+  }
+  function datos(intro, pideDetalle) {
+    msg('mr', intro || 'Déjeme sus datos y le respondemos dentro del día hábil (si es fin de semana o feriado, el día hábil siguiente).');
+    limpiar();
+    const f = document.createElement('form'); f.className = 'asis-f'; f.noValidate = true;
+    const nom = campo(f, 'aNom', 'Nombre', { maxlength: 80, autocomplete: 'name' });
+    const emp = R.tipo !== 'Vivienda' ? campo(f, 'aEmp', R.tipo === 'Empresa o industria' ? 'Empresa' : 'Empresa o local (opcional)', { maxlength: 80, autocomplete: 'organization' }) : null;
+    const com = campo(f, 'aCom', 'Comuna o ciudad', { maxlength: 60, autocomplete: 'address-level2' });
+    const tel = campo(f, 'aTel', 'Teléfono', { type: 'tel', maxlength: 30, autocomplete: 'tel', inputmode: 'tel', placeholder: '+56 9 ...' });
+    const mail = campo(f, 'aMail', 'Correo (opcional si dejó teléfono)', { type: 'email', maxlength: 80, autocomplete: 'email' });
+    const det = campo(f, 'aDet', pideDetalle ? 'Qué necesita' : 'Comentario (opcional)', { maxlength: 300 });
+    const al = document.createElement('label'); al.className = 'acep'; al.htmlFor = 'aAcep';
+    const ac = document.createElement('input'); ac.type = 'checkbox'; ac.id = 'aAcep'; al.appendChild(ac);
+    const sp = document.createElement('span'); sp.appendChild(document.createTextNode('Acepto que Servicios MR use mis datos para responder esta solicitud, según el '));
+    const ap = document.createElement('a'); ap.href = 'privacidad.html'; ap.target = '_blank'; ap.rel = 'noopener'; ap.textContent = 'aviso de privacidad'; sp.appendChild(ap); sp.appendChild(document.createTextNode('.'));
+    al.appendChild(sp); f.appendChild(al);
+    const err = document.createElement('p'); err.className = 'err'; err.setAttribute('role', 'alert'); f.appendChild(err);
+    const env = document.createElement('button'); env.type = 'submit'; env.textContent = 'Enviar solicitud'; f.appendChild(env);
+    f.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const v = i => (i ? i.value.trim() : '');
+      err.textContent = '';
+      if (!v(nom) || !v(com)) { err.textContent = 'Indique su nombre y su comuna.'; return; }
+      if (!v(tel) && !v(mail)) { err.textContent = 'Indique un teléfono o un correo.'; return; }
+      if (v(mail) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(mail))) { err.textContent = 'Revise el correo: parece incompleto.'; return; }
+      if (pideDetalle && !v(det)) { err.textContent = 'Cuéntenos brevemente qué necesita.'; return; }
+      if (!ac.checked) { err.textContent = 'Para enviar, marque la aceptación del aviso de privacidad.'; return; }
+      if (FORMA.indexOf('https://') !== 0) { err.textContent = 'No fue posible enviar. Llámenos al +56 9 4153 1025.'; return; }
+      let o = ''; try { o = sessionStorage.getItem('mrOrigen') || ''; } catch (e) {}
+      const ficha = 'Tipo de cliente: ' + (R.tipo || 'Sin indicar') + (R.tab ? ' · N° de tableros: ' + R.tab : '') + ' · Aceptó el aviso de privacidad. · Llegó por: asistente de la web' + (o ? ' (' + o + ')' : '');
+      const resp = 'Asistente: ' + [R.det, R.urg ? 'Urgencia: ' + R.urg : '', 'Prioridad sugerida: ' + prioridad()].filter(Boolean).join(' · ');
+      const mensaje = (ficha + '\n' + resp + (v(det) ? '\n' + v(det) : '')).slice(0, 1000);
+      env.disabled = true; env.textContent = 'Enviando…';
+      const datosF = new URLSearchParams({ nombre: v(nom), empresa: v(emp), comuna: v(com), servicio: R.serv || 'Otro', telefono: v(tel), correo: v(mail), mensaje, origen: 'asistente', web_sitio: '' });
+      fetch(FORMA, { method: 'POST', mode: 'no-cors', body: datosF }).then(() => {
+        limpiar(); msg('cl', 'Enviar solicitud');
+        msg('mr', '¡Listo, ' + v(nom).split(' ')[0] + '! Recibimos su solicitud. Lo contactaremos dentro del día hábil. Si necesita otro servicio, lo vemos en el mismo contacto.');
+        ops([wa('Si prefiere, escríbanos ahora por WhatsApp'), { x: 'Empezar de nuevo', f: inicio }]);
+      }, () => { env.disabled = false; env.textContent = 'Enviar solicitud'; err.textContent = 'No fue posible enviar. Llámenos al +56 9 4153 1025.'; });
+    });
+    log.appendChild(f); bajar(); nom.focus({ preventScroll: true });
+  }
+
+  lanzar.addEventListener('click', abrir);
+  $('asisX').addEventListener('click', cerrar);
+  $('asisR').addEventListener('click', inicio);
+  caja.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+})();
+</script>
 
 </body>
 </html>

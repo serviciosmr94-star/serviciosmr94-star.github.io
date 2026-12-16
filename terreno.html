@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k+48ywZt/Tv+35uMBgOLdrOlLFaKUNOBfcmw7dFrBkI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>Checklist en terreno · Servicios MR</title>
+<link rel="icon" href="logo_mr.png">
+<style>
+:root{--paper:#F6F8F9;--card:#fff;--ink:#0F3442;--text:#1E3038;--muted:#5B6D74;--line:#D9E2E5;--turq:#2F8CAD;--turq-soft:#E3F0F5;--mag:#C92E57;--ok:#2E7D5B;--amb:#B7791F;--f:"IBM Plex Sans",Arial,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 var(--f);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:10px max(14px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+header img{width:40px;height:40px;background:#fff;border-radius:50%;object-fit:contain;padding:3px}
+header b{display:block;font-size:17px;line-height:1.2}
+header small{display:block;color:#A9C2CB;font-size:12.5px}
+header .guard{margin-left:auto;font-size:12px;color:#A9C2CB;text-align:right}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 10px;color:var(--ink)}
+h3{font-size:15.5px;margin:16px 0 8px;color:var(--ink)}
+label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+input,select,textarea{font:16px var(--f);padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;color:var(--text);background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--turq);outline:0}
+textarea{min-height:70px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--f);padding:12px 16px;border-radius:10px;border:1.5px solid var(--turq);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn.s{padding:8px 12px;font-size:14px}
+.btn.x{border-color:#e0b4c0;color:var(--mag)}
+.btn:disabled{opacity:.55}
+.tab{border-left:5px solid var(--turq)}
+.tab-cab{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.tab-cab h2{margin:0}
+.it{border-top:1px solid var(--line);padding:10px 0}
+.it:first-of-type{border-top:0}
+.it p{margin:0 0 7px;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{font:600 14px var(--f);padding:10px 6px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.seg button.on[data-v="ok"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button.on[data-v="obs"]{background:var(--amb);border-color:var(--amb);color:#fff}
+.seg button.on[data-v="na"]{background:#7d8b91;border-color:#7d8b91;color:#fff}
+.it input.nota{margin-top:7px}
+.rcd{display:grid;grid-template-columns:1.4fr .8fr 1fr auto;gap:6px;align-items:end;margin-bottom:6px}
+.rcd label{margin:0}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}
+.foto{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto input{border:0;border-top:1px solid var(--line);border-radius:0;font-size:14px;padding:8px}
+.foto button{width:100%;border:0;border-top:1px solid var(--line);background:#fff;color:var(--mag);font:600 13px var(--f);padding:7px;cursor:pointer}
+.firma{border:1.5px dashed var(--turq);border-radius:10px;background:#fff;touch-action:none;width:100%;height:170px;display:block}
+.firma-acc{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;font-size:13px;color:var(--muted)}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;box-shadow:0 -8px 20px -14px rgba(15,52,66,.5)}
+.barra .btn.p{flex:1}
+.estado{font-size:13px;color:var(--muted);flex:1.3;line-height:1.3}
+.estado.ok{color:var(--ok)}.estado.err{color:var(--mag)}
+.aviso{background:var(--turq-soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+[hidden]{display:none!important}
+@media (max-width:520px){.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.rcd{grid-template-columns:1fr 1fr}.rcd .btn{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header><img src="logo_mr.png" alt=""><div><b>Checklist de mantención</b><small>Servicios MR · uso interno en terreno</small></div><div class="guard" id="guard">Se guarda solo en este teléfono</div></header>
+<main>
+  <section class="card" id="sAcceso">
+    <h2>Código de técnico</h2>
+    <p class="aviso">Este checklist es solo para el equipo de Servicios MR. El código lo entrega Iván. Se pide una vez en este teléfono.</p>
+    <label for="clave">Código<input id="clave" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="MR-…"></label>
+    <button class="btn p" id="entrar" type="button">Entrar</button>
+  </section>
+  <div id="app" hidden>
+    <section class="card">
+      <h2>Datos del trabajo</h2>
+      <label for="tCli" >Cliente *<input id="tCli" data-k="cliente" maxlength="120" placeholder="Ej.: Bosch Rexroth"></label>
+      <label for="tIns" >Instalación o sucursal *<input id="tIns" data-k="instalacion" maxlength="120" placeholder="Ej.: Planta Santiago"></label>
+      <div class="g2">
+        <label for="tFec" >Fecha *<input id="tFec" data-k="fecha" type="date"></label>
+        <label for="tTipo">Tipo de trabajo<select id="tTipo" data-k="tipo"><option>Mantención preventiva</option><option>Mantención correctiva</option><option>Diagnóstico</option><option>Otro</option></select></label>
+      </div>
+      <label for="tTec" >Técnicos que ejecutan *<input id="tTec" data-k="tecnicos" maxlength="160" placeholder="Nombres"></label>
+    </section>
+    <div id="tableros"></div>
+    <button class="btn" id="agregar" type="button" style="width:100%;margin-bottom:14px">+ Agregar tablero</button>
+    <section class="card">
+      <h2>Cierre y recepción</h2>
+      <label for="cObs">Observaciones generales<textarea id="cObs" data-c="obs" maxlength="1500" placeholder="Hallazgos importantes, trabajos pendientes, recomendaciones."></textarea></label>
+      <div class="g2">
+        <label for="cRec">Recibe conforme (nombre)<input id="cRec" data-c="recibe" maxlength="80"></label>
+        <label for="cCar">Cargo<input id="cCar" data-c="cargo" maxlength="80"></label>
+      </div>
+      <p style="margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--muted)">Firma de quien recibe</p>
+      <canvas class="firma" id="fRec" aria-label="Firma de quien recibe"></canvas>
+      <div class="firma-acc"><span>Firme con el dedo</span><button class="btn s" type="button" data-borrar="fRec">Borrar firma</button></div>
+      <p style="margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--muted)">Firma del técnico</p>
+      <canvas class="firma" id="fTec" aria-label="Firma del técnico"></canvas>
+      <div class="firma-acc"><span>Firme con el dedo</span><button class="btn s" type="button" data-borrar="fTec">Borrar firma</button></div>
+      <button class="btn x s" id="nuevo" type="button">Empezar un checklist nuevo</button>
+    </section>
+  </div>
+</main>
+<div class="barra" id="barra" hidden><span class="estado" id="estado">Borrador guardado en este teléfono.</span><button class="btn p" id="enviar" type="button">Enviar checklist</button></div>
+<script>
+(() => {
+  const URL_ENVIO = 'https://script.google.com/macros/s/AKfycbxyyqgsIaAi4kOp1kje4KWQQb4IX4suFT_5td-b93nScNfaQxdR0Y9JPN6tyleoKQtT/exec';
+  const ITEMS = [
+    ['limpieza', 'Limpieza de tablero, canales y chasis'],
+    ['reapriete', 'Reapriete de terminales de fuerza y control'],
+    ['contactos', 'Limpieza de contactos'],
+    ['terminales', 'Estado de terminales (cambio o instalación si corresponde)'],
+    ['bandejas', 'Bandejas o canaletas plásticas'],
+    ['cableado', 'Orden y peinado del cableado interior'],
+    ['rotulacion', 'Rotulación de circuitos'],
+    ['pilotos', 'Luces piloto'],
+    ['fusibles', 'Fusibles'],
+    ['control', 'Elementos de control (contactores, relés)'],
+    ['automaticos', 'Funcionamiento de interruptores automáticos'],
+    ['sellos', 'Sellos, prensaestopas y tapas (ingreso de polvo y roedores)']
+  ];
+  const $ = id => document.getElementById(id);
+  const hoy = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const nuevoTab = () => ({ nombre: '', ubicacion: '', items: {}, ais: { l1: '', l2: '', l3: '', nt: '', res: '' }, pat: '', zl: '', rcd: [], fotos: [], obs: '' });
+  const vacio = () => ({ trabajo: { cliente: '', instalacion: '', fecha: hoy(), tipo: 'Mantención preventiva', tecnicos: '' }, tableros: [nuevoTab()], cierre: { obs: '', recibe: '', cargo: '', firmaR: '', firmaT: '' } });
+  let S = vacio(), clave = '';
+
+  // ---- guardado en el teléfono (IndexedDB: aguanta fotos) ----
+  const db = new Promise((ok, no) => { const r = indexedDB.open('mr_terreno', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const kv = (modo, k, v) => db.then(d => new Promise((ok, no) => { const t = d.transaction('kv', modo), s = t.objectStore('kv'); const q = modo === 'readonly' ? s.get(k) : (v === undefined ? s.delete(k) : s.put(v, k)); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }));
+  let tGuardar = 0;
+  const guardar = () => { clearTimeout(tGuardar); tGuardar = setTimeout(() => kv('readwrite', 'borrador', JSON.stringify(S)).then(() => estado('Borrador guardado en este teléfono.')), 400); };
+  function estado(t, c) { const e = $('estado'); e.textContent = t; e.className = 'estado' + (c ? ' ' + c : ''); }
+
+  // ---- armado de la pantalla ----
+  function el(tag, attrs, hijos) { const e = document.createElement(tag); Object.keys(attrs || {}).forEach(k => { if (k === 'text') e.textContent = attrs[k]; else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }); (hijos || []).forEach(h => h && e.appendChild(h)); return e; }
+  function campo(txt, valor, cambia, extra) { const i = el('input', Object.assign({ maxlength: 80 }, extra || {})); i.value = valor || ''; i.addEventListener('input', () => { cambia(i.value); guardar(); }); return el('label', {}, [document.createTextNode(txt), i]); }
+  function pintarTableros() {
+    const cont = $('tableros'); cont.textContent = '';
+    S.tableros.forEach((T, n) => {
+      const c = el('section', { class: 'card tab' });
+      c.appendChild(el('div', { class: 'tab-cab' }, [el('h2', { text: 'Tablero ' + (n + 1) + (T.nombre ? ' · ' + T.nombre : '') }),
+        S.tableros.length > 1 ? el('button', { class: 'btn x s', type: 'button', text: 'Quitar', onclick: () => { if (confirmar('¿Quitar el tablero ' + (n + 1) + ' y sus fotos?')) { S.tableros.splice(n, 1); pintarTableros(); guardar(); } } }) : null]));
+      c.appendChild(el('div', { class: 'g2' }, [campo('Nombre o tag del tablero *', T.nombre, v => { T.nombre = v; c.querySelector('h2').textContent = 'Tablero ' + (n + 1) + (v ? ' · ' + v : ''); }),
+        campo('Ubicación', T.ubicacion, v => { T.ubicacion = v; })]));
+      c.appendChild(el('h3', { text: 'Actividades' }));
+      ITEMS.forEach(([k, txt]) => {
+        const st = T.items[k] || (T.items[k] = { e: '', n: '' });
+        const nota = el('input', { class: 'nota', maxlength: 200, placeholder: 'Qué se encontró o qué se hizo' }); nota.value = st.n; nota.hidden = st.e !== 'obs';
+        nota.addEventListener('input', () => { st.n = nota.value; guardar(); });
+        const seg = el('div', { class: 'seg', role: 'group', 'aria-label': txt });
+        [['ok', 'OK'], ['obs', 'Observación'], ['na', 'No aplica']].forEach(([v, t]) => {
+          const b = el('button', { type: 'button', 'data-v': v, text: t, 'aria-pressed': String(st.e === v) }); if (st.e === v) b.classList.add('on');
+          b.addEventListener('click', () => { st.e = st.e === v ? '' : v; seg.querySelectorAll('button').forEach(x => { const on = x.dataset.v === st.e; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); nota.hidden = st.e !== 'obs'; if (st.e === 'obs') nota.focus(); guardar(); });
+          seg.appendChild(b);
+        });
+        c.appendChild(el('div', { class: 'it' }, [el('p', { text: txt }), seg, nota]));
+      });
+      c.appendChild(el('h3', { text: 'Resistencia de aislación (MΩ)' }));
+      const num = { inputmode: 'decimal', maxlength: 12 };
+      c.appendChild(el('div', { class: 'g4' }, [campo('L1-N', T.ais.l1, v => T.ais.l1 = v, num), campo('L2-N', T.ais.l2, v => T.ais.l2 = v, num), campo('L3-N', T.ais.l3, v => T.ais.l3 = v, num), campo('N-T', T.ais.nt, v => T.ais.nt = v, num)]));
+      const sr = el('select', {}, ['', 'Cumple', 'No cumple', 'No se midió'].map(o => el('option', { value: o, text: o || 'Resultado de aislación' })));
+      sr.value = T.ais.res; sr.addEventListener('change', () => { T.ais.res = sr.value; guardar(); });
+      c.appendChild(el('label', {}, [document.createTextNode('Resultado'), sr]));
+      c.appendChild(el('h3', { text: 'Puesta a tierra e impedancia' }));
+      c.appendChild(el('div', { class: 'g2' }, [campo('Resistencia de puesta a tierra (Ω)', T.pat, v => T.pat = v, num), campo('Impedancia de línea (Ω), opcional', T.zl, v => T.zl = v, num)]));
+      c.appendChild(el('h3', { text: 'Prueba de protectores diferenciales' }));
+      const lista = el('div');
+      const pintarRcd = () => { lista.textContent = ''; T.rcd.forEach((r, i) => {
+        const s = el('select', {}, ['Cumple', 'No cumple', 'No opera'].map(o => el('option', { value: o, text: o }))); s.value = r.res || 'Cumple';
+        s.addEventListener('change', () => { r.res = s.value; guardar(); });
+        lista.appendChild(el('div', { class: 'rcd' }, [campo('Diferencial o circuito', r.c, v => r.c = v), campo('Tiempo (ms)', r.t, v => r.t = v, num),
+          el('label', {}, [document.createTextNode('Resultado'), s]), el('button', { class: 'btn x s', type: 'button', text: 'Quitar', onclick: () => { T.rcd.splice(i, 1); pintarRcd(); guardar(); } })]));
+      }); };
+      pintarRcd(); c.appendChild(lista);
+      c.appendChild(el('button', { class: 'btn s', type: 'button', text: '+ Agregar diferencial', onclick: () => { T.rcd.push({ c: '', t: '', res: 'Cumple' }); pintarRcd(); guardar(); } }));
+      c.appendChild(el('h3', { text: 'Fotos del tablero' }));
+      const gal = el('div', { class: 'fotos' });
+      const pintarFotos = () => { gal.textContent = ''; T.fotos.forEach((f, i) => {
+        const pie = el('input', { maxlength: 120, placeholder: 'Pie de foto (antes, después, hallazgo…)', 'aria-label': 'Pie de la foto ' + (i + 1) }); pie.value = f.pie || '';
+        pie.addEventListener('input', () => { f.pie = pie.value; guardar(); });
+        gal.appendChild(el('div', { class: 'foto' }, [el('img', { src: f.data, alt: f.pie || 'Foto ' + (i + 1) }), pie, el('button', { type: 'button', text: 'Quitar foto', onclick: () => { T.fotos.splice(i, 1); pintarFotos(); guardar(); } })]));
+      }); };
+      pintarFotos(); c.appendChild(gal);
+      const fi = el('input', { type: 'file', accept: 'image/*', multiple: '', hidden: '' });
+      fi.addEventListener('change', async () => { const fs = [...fi.files]; fi.value = ''; let total = S.tableros.reduce((a, t) => a + t.fotos.length, 0);
+        for (const f of fs) { if (total >= 40) { estado('Máximo 40 fotos por checklist.', 'err'); break; } try { T.fotos.push({ data: await achicar(f), pie: '' }); total++; } catch (e) { estado('Una foto no se pudo leer.', 'err'); } }
+        pintarFotos(); guardar(); });
+      c.appendChild(fi);
+      c.appendChild(el('button', { class: 'btn s', type: 'button', text: '📷 Agregar fotos', onclick: () => fi.click() }));
+      const ob = el('textarea', { maxlength: 800, placeholder: 'Observaciones de este tablero' }); ob.value = T.obs; ob.addEventListener('input', () => { T.obs = ob.value; guardar(); });
+      c.appendChild(el('label', { style: 'margin-top:12px' }, [document.createTextNode('Observaciones del tablero'), ob]));
+      cont.appendChild(c);
+    });
+  }
+  function achicar(f) {
+    return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image();
+      im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); ok(cv.toDataURL('image/jpeg', .78)); };
+      im.onerror = () => { URL.revokeObjectURL(u); no(); }; im.src = u; });
+  }
+  const confirmar = t => window.confirm(t);
+
+  // ---- firmas ----
+  function firma(id, k) {
+    const cv = $(id), ctx = cv.getContext('2d'); let dib = false, ult = null;
+    const ajustar = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; cv.width = Math.round(r.width * 2); cv.height = Math.round(r.height * 2); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = '#0F3442';
+      if (S.cierre[k]) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, cv.width, cv.height); im.src = S.cierre[k]; } };
+    const pto = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 2, (e.clientY - r.top) * 2]; };
+    cv.addEventListener('pointerdown', e => { dib = true; ult = pto(e); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!dib) return; const p = pto(e); ctx.beginPath(); ctx.moveTo(ult[0], ult[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ult = p; });
+    const fin = () => { if (!dib) return; dib = false; S.cierre[k] = cv.toDataURL('image/png'); guardar(); };
+    cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
+    document.querySelector('[data-borrar="' + id + '"]').addEventListener('click', () => { ctx.clearRect(0, 0, cv.width, cv.height); S.cierre[k] = ''; guardar(); });
+    return ajustar;
+  }
+  const ajustes = [firma('fRec', 'firmaR'), firma('fTec', 'firmaT')];
+
+  function pintarTodo() {
+    document.querySelectorAll('[data-k]').forEach(i => { i.value = S.trabajo[i.dataset.k] || ''; });
+    document.querySelectorAll('[data-c]').forEach(i => { i.value = S.cierre[i.dataset.c] || ''; });
+    pintarTableros(); ajustes.forEach(a => a());
+  }
+  document.querySelectorAll('[data-k]').forEach(i => i.addEventListener('input', () => { S.trabajo[i.dataset.k] = i.value; guardar(); }));
+  document.querySelectorAll('[data-c]').forEach(i => i.addEventListener('input', () => { S.cierre[i.dataset.c] = i.value; guardar(); }));
+  $('agregar').addEventListener('click', () => { S.tableros.push(nuevoTab()); pintarTableros(); guardar(); const t = $('tableros').lastElementChild; if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  $('nuevo').addEventListener('click', () => { if (!confirmar('¿Empezar un checklist nuevo? El actual se borra de este teléfono.')) return; S = vacio(); pintarTodo(); guardar(); window.scrollTo(0, 0); });
+
+  // ---- acceso ----
+  function abrir() { $('sAcceso').hidden = true; $('app').hidden = false; $('barra').hidden = false; pintarTodo(); }
+  $('entrar').addEventListener('click', () => { const v = $('clave').value.trim().toUpperCase(); if (v.length < 6) { $('clave').focus(); return; } clave = v; kv('readwrite', 'clave', v).then(abrir); });
+
+  // ---- envío (si no hay señal, queda en cola y se reintenta solo) ----
+  function faltan() {
+    const t = S.trabajo, f = [];
+    if (!t.cliente.trim()) f.push('cliente'); if (!t.instalacion.trim()) f.push('instalación'); if (!t.fecha) f.push('fecha'); if (!t.tecnicos.trim()) f.push('técnicos');
+    S.tableros.forEach((T, i) => { if (!T.nombre.trim()) f.push('nombre del tablero ' + (i + 1)); });
+    return f;
+  }
+  async function enviar() {
+    const f = faltan(); if (f.length) { estado('Falta: ' + f.join(', ') + '.', 'err'); return; }
+    if (URL_ENVIO.indexOf('https://script.google.com/') !== 0) { estado('El envío no está configurado. Avise a Iván.', 'err'); return; }
+    const paquete = JSON.stringify({ tipo: 'checklist', clave, enviado: new Date().toISOString(), datos: S });
+    await kv('readwrite', 'cola', paquete);
+    intentar();
+  }
+  let enviando = false;
+  async function intentar() {
+    const paquete = await kv('readonly', 'cola'); if (!paquete || enviando) return;
+    enviando = true; $('enviar').disabled = true; estado('Enviando… no cierre esta página.');
+    try {
+      const r = await fetch(URL_ENVIO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: paquete });
+      const d = await r.json();
+      if (d.ok) { await kv('readwrite', 'cola', undefined); S = vacio(); await kv('readwrite', 'borrador', JSON.stringify(S)); pintarTodo(); window.scrollTo(0, 0); estado('✔ Checklist enviado. Iván lo recibe en su bandeja.', 'ok'); }
+      else { if (/código/i.test(d.error || '')) { await kv('readwrite', 'cola', undefined); clave = ''; await kv('readwrite', 'clave', undefined); $('sAcceso').hidden = false; } estado(d.error || 'No se pudo enviar.', 'err'); }
+    } catch (e) { estado('Sin señal: el checklist quedó guardado y se envía solo cuando vuelva la conexión.', 'err'); }
+    enviando = false; $('enviar').disabled = false;
+  }
+  $('enviar').addEventListener('click', enviar);
+  window.addEventListener('online', intentar);
+
+  // ---- inicio ----
+  Promise.all([kv('readonly', 'clave'), kv('readonly', 'borrador')]).then(([c, b]) => {
+    if (b) { try { const x = JSON.parse(b); if (x && x.trabajo && Array.isArray(x.tableros)) S = x; } catch (e) {} }
+    if (c) { clave = c; abrir(); intentar(); }
+  }).catch(() => { $('guard').textContent = 'Este navegador no deja guardar el borrador'; });
+  window.addEventListener('resize', () => ajustes.forEach(a => a()));
+})();
+</script>
+</body>
+</html>
