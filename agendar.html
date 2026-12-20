@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V7iVwMdAjtTT8CcRTv9bUMs4rdCprMbfycG8JBKHVeE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FZlTcTNVP0EQf2op/3rl8s9brjt/whomJA9H2g9BbTE=' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://www.google.cl; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://www.google.cl; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://www.google.cl https://pagead2.googlesyndication.com; frame-src https://td.doubleclick.net https://www.googletagmanager.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -60,9 +60,28 @@ fieldset.doc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;m
   let elegida = '', clase = '';
   const error = t => { $('tit').textContent = 'No podemos agendar todavía'; $('sub').textContent = ''; $('errTxt').textContent = t; $('err').hidden = false; };
   if (!/^MR[A-Za-z0-9]{20}$/.test(ref) || PA.indexOf('https://script.google.com/') !== 0) { error('Este enlace no es válido. Para agendar primero debe pagar en www.serviciosmr.cl.'); return; }
+  // v12.47: conteo de ventas en Google Ads. Solo si el cliente llegó desde un anuncio (identificador guardado por la página) y una vez por pago.
+  const VALOR = { 'Diagnóstico Express · 1 tablero': 77350, 'Diagnóstico Express · 2 tableros': 107100, 'Diagnóstico Express · 3 tableros': 136850,
+    'Aire Clark 9.000 BTU instalado (Paquete verano)': 499990, 'Aire Clark 12.000 BTU instalado (Paquete verano)': 559990, 'Aire Clark 18.000 BTU instalado (Paquete verano)': 729990,
+    'Aire Clark 9.000 BTU solo equipo · retiro en Pudahuel': 399990, 'Aire Clark 12.000 BTU solo equipo · retiro en Pudahuel': 459990, 'Aire Clark 18.000 BTU solo equipo · retiro en Pudahuel': 629990,
+    'Aire Clark 9.000 BTU solo equipo · despacho RM': 419990, 'Aire Clark 12.000 BTU solo equipo · despacho RM': 479990, 'Aire Clark 18.000 BTU solo equipo · despacho RM': 649990 };
+  const contarVenta = producto => { try {
+    const c = JSON.parse(localStorage.getItem('mr_clic') || 'null');
+    if (!c || !/^(gclid|gbraid|wbraid)$/.test(c.k) || !/^[A-Za-z0-9_\-]{10,300}$/.test(c.v) || Date.now() - c.t > 90 * 864e5) return;
+    if (localStorage.getItem('mr_venta_' + ref)) return;
+    const tid = 'V' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);   // código propio de la venta: el código del pago no sale a Google
+    localStorage.setItem('mr_venta_' + ref, tid);
+    const orig = location.href, u = new URL(location.origin + location.pathname); u.searchParams.set(c.k, c.v); history.replaceState(null, '', u);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', 'AW-18596028389');
+    gtag('event', 'conversion', { send_to: 'AW-18596028389/doSfCO2w8dAdEOW_o6NF', value: VALOR[producto] || 1, currency: 'CLP', transaction_id: tid });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18596028389';
+    const volver = () => setTimeout(() => history.replaceState(null, '', orig), 4000); s.onload = volver; s.onerror = volver; document.head.appendChild(s);
+  } catch (e) {} };
   const fdia = ymd => new Date(ymd + 'T12:00:00').toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
   fetch(PA + '?accion=estado&ref=' + encodeURIComponent(ref)).then(r => r.json()).then(d => {
     if (!d.ok) { error(d.error || 'No encontramos el pago.'); return; }
+    contarVenta(d.producto);
     if (d.agendado) { $('tit').textContent = 'Su hora ya está agendada'; $('sub').textContent = d.producto; $('listoTxt').textContent = d.cita; $('listo').hidden = false; return; }
     $('tit').textContent = 'Pago aprobado: elija su hora'; $('sub').textContent = d.producto; clase = d.clase; $('clase').textContent = d.clase;
     if (/retiro/.test(d.clase)) { $('lDir').hidden = true; }

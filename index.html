@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/VEND0HhaVrE6LM+k+7C7PjLSVn7BlLkgPwp94U3Jdc=' 'sha256-C5nh6H99Gjg4Doxgl3lv2aBUO7a0s66ClFS8+UYGkjw=' 'sha256-ybOrdbvuGVBWMZo1e8LnQwcdmzbujp9qzo2NIIA5WNM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/VEND0HhaVrE6LM+k+7C7PjLSVn7BlLkgPwp94U3Jdc=' 'sha256-Aim5degTwhW+9rUVWoUwpB7NzmC+gjLFx5X9ejBUbj0=' 'sha256-C5nh6H99Gjg4Doxgl3lv2aBUO7a0s66ClFS8+UYGkjw=' 'sha256-ybOrdbvuGVBWMZo1e8LnQwcdmzbujp9qzo2NIIA5WNM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
@@ -1259,6 +1259,10 @@ m.addEventListener('input',f);u.addEventListener('change',f)})();</script>
   $('asisR').addEventListener('click', inicio);
   caja.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 })();
+</script>
+<script>
+// v12.47: si el cliente llegó desde un anuncio de Google, guarda solo el identificador del clic (90 días) para que agendar.html cuente la venta en Google Ads. Esta página no carga scripts de Google.
+(function(){try{var q=new URLSearchParams(location.search),k=['gclid','gbraid','wbraid'];for(var i=0;i<k.length;i++){var v=q.get(k[i]);if(v&&/^[A-Za-z0-9_\-]{10,300}$/.test(v)){localStorage.setItem('mr_clic',JSON.stringify({k:k[i],v:v,t:Date.now()}));break;}}}catch(e){}})();
 </script>
 
 </body>
