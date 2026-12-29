@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/VEND0HhaVrE6LM+k+7C7PjLSVn7BlLkgPwp94U3Jdc=' 'sha256-Aim5degTwhW+9rUVWoUwpB7NzmC+gjLFx5X9ejBUbj0=' 'sha256-FiKvSI1MCXPzKL+17dMbpsnq/13DkTE6MtUbri24S9s=' 'sha256-NPv6F4EAjDAqaBu7Vun25aqYt+CWq1gYCw73W6McT7o=' 'sha256-ObbXFZe3vv6OKCy5vx5Ni5SSJz2m9Ds+wm9axcctT8g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/VEND0HhaVrE6LM+k+7C7PjLSVn7BlLkgPwp94U3Jdc=' 'sha256-Aim5degTwhW+9rUVWoUwpB7NzmC+gjLFx5X9ejBUbj0=' 'sha256-FiKvSI1MCXPzKL+17dMbpsnq/13DkTE6MtUbri24S9s=' 'sha256-NPv6F4EAjDAqaBu7Vun25aqYt+CWq1gYCw73W6McT7o=' 'sha256-vzZIiBRsXDxHfZ5nq8GNNAxR+6S9D9mQEYtfFjKD9u8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only light">
@@ -286,6 +286,7 @@ body[data-modo="emp"] [data-para="hog"],body[data-modo="hog"] [data-para="emp"]{
 body[data-modo="hog"] main{display:flex;flex-direction:column}
 body[data-modo="hog"] main>*{order:9}
 body[data-modo="hog"] main>.verano,body[data-modo="hog"] main>.inst,body[data-modo="hog"] main>.puertas,body[data-modo="hog"] main>.hero{order:0}
+body.llega-inst[data-modo="hog"] main>.inst{order:-1;padding-bottom:34px}
 body[data-modo="hog"] #cifras{order:1}
 body[data-modo="hog"] #simple{order:2}
 body[data-modo="hog"] #aire{order:3}
@@ -1075,6 +1076,10 @@ form.cot label.chk input{width:16px;height:16px;flex:0 0 16px;padding:0;margin:0
       else m = sessionStorage.getItem('mrModo') || '';
     } catch (e) {}
     if (m) modo(m);
+    if (location.hash === '#instalar') {   // 29-12: quien llega por el aviso de instalación ve esa oferta primero
+      document.body.classList.add('llega-inst');
+      const arriba = () => window.scrollTo(0, 0); arriba(); window.addEventListener('load', () => setTimeout(arriba, 60));
+    }
   })();
   // envío: llega a Servicios MR (Drive -> Jarvis -> Panel y celular de Iván)
   $('cot').addEventListener('submit', ev => {
